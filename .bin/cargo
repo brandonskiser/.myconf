@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
 # Cargo wrapper: shares CARGO_TARGET_DIR across bare-clone worktrees when the
 # worktree's Cargo.lock matches sibling main/Cargo.lock. Pass-through otherwise.
-# Mirrors share_cargo_target in /Volumes/workplace/kiro/util.sh, but works for
-# any caller (agents, IDEs, scripts) without relying on direnv.
 
 set -e
 REAL_CARGO="$HOME/.cargo/bin/cargo"
 
-# Respect explicit override (e.g. set by direnv).
+# Respect explicit override.
 if [ -n "${CARGO_TARGET_DIR:-}" ]; then
   exec "$REAL_CARGO" "$@"
 fi
